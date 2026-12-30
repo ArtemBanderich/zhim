@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Жим</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Жим">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a222b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;
+ --bg:#1a222b;--surface:#26313c;--ink:#eef2f5;--mute:#a3b0bb;--line:#3b4854;--act:#7ea8ff;--act-ink:#0f1b30;--bad:#ff8a8f;--best:#f4c93a;--steel:#8794a0;--steel2:#6a7783;--white:#f2f4f5;--black:#0c1014;
+ --num:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,sans-serif;overscroll-behavior-y:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+h1{font-size:28px;line-height:1.15;margin:4px 0 16px;font-weight:750;letter-spacing:-.01em}
+h2{font-size:19px;margin:30px 0 8px;font-weight:700}
+p{margin:0 0 10px}.mute{color:var(--mute)}.small{font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--bg);z-index:4}
+.wk{margin:0 0 18px}.wk h3{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 6px}
+.wd,.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wd{position:sticky;top:env(safe-area-inset-top);background:var(--bg);padding:8px 0;z-index:3;font-weight:700}
+.wd span{padding-left:11px}
+.cell{display:block;text-align:left;background:var(--surface);border-radius:8px;padding:9px 6px 10px 11px;min-height:84px;min-width:0;vertical-align:top;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
+.cell.none{background:none;border:1.5px dashed var(--line);color:var(--mute);align-items:center;justify-content:center;font-size:24px;padding:0}
+.cell.off{border-style:solid;opacity:.4}
+.cell small{font-size:14px;line-height:1.25;color:var(--mute);overflow-wrap:anywhere}
+.cell .sets{font-size:21px;line-height:1.25}.cell .sets+small{margin-top:7px}.sets i{padding:0 2px}
+.pr{color:var(--best)}
+.cell.wide{grid-column:1/-1;min-height:0}
+.view{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.view button{min-height:44px;font-size:16px}.view button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:650}
+nav{position:fixed;inset:auto 0 0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{height:56px;font-size:15px;color:var(--mute);border-top:3px solid transparent}
+nav button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--act)}
+.date{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:650;border-bottom:2px solid var(--line)}
+.date input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;font-size:16px}
+.chips .new{color:var(--act);border-style:dashed}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.load{margin:10px -18px 0;position:relative}
+.load svg{display:block;width:100%;height:auto}
+.side{font-size:15px;color:var(--mute);min-height:21px;margin:0}
+.weight{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;margin:2px 0 6px}
+.weight input{width:100%;text-align:center;border:0;background:none;font:800 84px/1 var(--num);font-variant-numeric:tabular-nums;padding:0;height:92px;border-radius:8px}
+.step{height:60px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:28px;line-height:1;user-select:none;-webkit-user-select:none}
+.step:active{background:var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 16px}
+.two label{display:block;text-align:center;font-size:15px;color:var(--mute)}
+.cnt{display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.cnt .step{height:48px;font-size:24px}
+.cnt input{width:100%;border:0;background:none;text-align:center;font:750 40px/1 var(--num);height:52px;padding:0;border-radius:8px}
+.main{display:block;width:100%;min-height:56px;border-radius:12px;background:var(--act);color:var(--act-ink);font-weight:700;font-size:18px}
+.main:active{filter:brightness(.9)}.main:disabled{opacity:.45}
+.sec{display:block;width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;margin-top:10px}
+.last{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;min-height:48px;padding:6px 0;margin-top:6px}
+.last b{color:var(--act);white-space:nowrap}
+.day{border-top:1px solid var(--line);padding:12px 0 6px}
+.day h3{margin:0 0 2px;font-size:16px;font-weight:650;display:flex;justify-content:space-between;gap:10px}
+.day h3 span{font-weight:400;color:var(--mute);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:8px 0;text-align:left}
+.sets{font:650 22px/1.2 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sets i{font-style:normal;color:var(--mute);font-weight:500;padding:0 3px}
+.month{font-size:19px;font-weight:700;margin:24px 0 10px}
+.best{display:flex;gap:28px;margin:14px 0 6px}.best div{font-size:15px;color:var(--mute)}
+.best strong{display:block;color:var(--ink);font:800 44px/1.05 var(--num)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:9px;overflow:hidden;margin:16px 0 10px}
+.seg button{min-height:44px;font-size:15px}.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:650}
+.chart{width:100%;height:auto;display:block;touch-action:pan-y}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400}
+th{font-size:15px;color:var(--mute)}td:nth-child(2){font:700 22px/1.2 var(--num)}td:last-child,th:last-child{text-align:right;color:var(--mute)}
+textarea{width:100%;min-height:170px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:16px}
+.field{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:17px}
+dialog{width:100%;max-width:560px;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;background:var(--surface);color:var(--ink);padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#0b1219a0}
+dialog h2{margin-top:0}dialog .step{background:var(--bg)}
+.del{color:var(--bad)}
+.exrow{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.note{border:1.5px solid var(--act);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+#toast{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:524px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 16px;min-height:50px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}
+#toast[hidden]{display:none}#toast button{font-weight:700;min-height:44px;padding:0 6px;text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){.plate{transition:x .18s ease-out}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Разделы"><div>
+<button data-act="tab" data-v="log">Запись</button><button data-act="tab" data-v="hist">История</button><button data-act="tab" data-v="prog">Прогресс</button><button data-act="tab" data-v="data">Данные</button>
+</div></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const KEY='press-log-v1', $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date()), D=s=>new Date(s+'T12:00:00');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const dshort=s=>D(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short',...(s.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
+const dlong=s=>{const t=D(s).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});return s===today()?'Сегодня, '+t:t[0].toUpperCase()+t.slice(1)};
+const plural=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c);
+const isPR=e=>e.w===Math.max(...db.entries.filter(a=>a.ex===e.ex).map(a=>a.w));
+const setsH=(e,p)=>`<span class="sets${p&&isPR(e)?' pr':''}">${fmt(e.w)}<i>×</i>${e.r}<i>×</i>${e.s}</span>`;
+const e1=e=>e.r===1?e.w:e.w*(1+e.r/30), ton=e=>e.w*e.r*e.s;
+
+const fresh=()=>({v:1,bar:20,lastBackup:null,entries:[],exercises:['Жим лёжа','Жим узким хватом','Жим с паузой','Жим с резиной','Жим с бруска'].map((name,i)=>({id:'e'+i,name}))});
+const valid=o=>o&&Array.isArray(o.entries)&&Array.isArray(o.exercises)&&o.exercises.length&&o.exercises.every(x=>x&&x.id&&x.name)&&o.entries.every(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.w>=0&&e.r>0&&e.s>0);
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!valid(db))db=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast('Не удалось сохранить. Освободи место на телефоне.')}}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+let tab='log',view='weeks',metric='w',pick=null,tt;
+let cur={ex:db.exercises[0].id,date:today(),w:100,r:5,s:3};
+const exName=id=>(db.exercises.find(x=>x.id===id)||{name:'Удалённое упражнение'}).name;
+const lastDay=(ex,before)=>{const l=db.entries.filter(e=>e.ex===ex&&e.date<before);if(!l.length)return null;const d=l.reduce((m,e)=>e.date>m?e.date:m,'');return l.filter(e=>e.date===d)};
+function suggest(){const wd=D(cur.date).getDay(),l=db.entries.filter(e=>e.date<=cur.date&&D(e.date).getDay()===wd).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),d=l.length&&l[l.length-1].date;const e=l.find(e=>e.date===d);if(e)cur.ex=e.ex;preload()}
+function preload(){const l=db.entries.filter(e=>e.ex===cur.ex).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).pop();if(l){cur.w=l.w;cur.r=l.r;cur.s=l.s}}
+
+const PL=[[25,'#c8202f',92,15],[20,'#1c4fb4',92,13],[15,'#e8b400',82,12],[10,'#1d8a4b',68,11],[5,'var(--white)',50,9],[2.5,'var(--black)',40,8],[1.25,'var(--steel2)',32,7]];
+function plates(w){let r=(w-db.bar)/2;const o=[];for(const p of PL)while(r>=p[0]-1e-9){o.push(p);r-=p[0]}return{o,rest:r}}
+function barbell(w){const {o,rest}=plates(w);const total=o.reduce((a,p)=>a+p[3]+1.5,0),k=Math.min(1,112/Math.max(total,1));
+ let x=150,sh='';const y=52;
+ for(const p of o){const pw=p[3]*k;for(const side of[1,-1])sh+=`<rect class="plate" x="${side>0?195+(x-150):195-(x-150)-pw}" y="${y-p[2]/2}" width="${pw}" height="${p[2]}" rx="2" fill="${p[1]}" stroke="var(--ink)" stroke-opacity=".28" stroke-width=".7"/>`;x+=pw+1.5*k}
+ sh=sh.replace(/x="([\d.]+)"/g,(m,v)=>{v=+v;return `x="${(v>=195?v+49:v-49).toFixed(2)}"`});
+ return `<svg viewBox="0 0 390 104" aria-hidden="true"><rect x="0" y="48" width="390" height="8" fill="var(--steel2)"/><rect x="146" y="49.5" width="98" height="5" fill="var(--steel)"/><rect x="140" y="42" width="5" height="20" rx="1" fill="var(--steel)"/><rect x="245" y="42" width="5" height="20" rx="1" fill="var(--steel)"/><g>${sh.replace(/x="([\d.]+)"/g,(m,v)=>{v=+v;return `x="${v>195?v+7:v-7}"`})}</g></svg>`}
+function sideText(w){if(w<db.bar)return `Меньше грифа (${fmt(db.bar)} кг)`;const {o,rest}=plates(w);if(!o.length&&rest<.01)return 'Пустой гриф';return 'На сторону: '+o.map(p=>fmt(p[0])).join(' + ')+(rest>.01?` и ещё ${fmt(rest)} кг`:'')}
+
+const chips=(sel,act,add)=>`<div class="chips">${db.exercises.map(x=>`<button data-act="${act}" data-v="${x.id}" aria-pressed="${x.id===sel}">${esc(x.name)}</button>`).join('')}${add?'<button class="new" data-act="exnew">+ Своё</button>':''}</div>`;
+const stepper=(k,v,lab)=>`<label>${lab}<span class="cnt"><button type="button" class="step" data-act="step" data-k="${k}" data-d="-1" aria-label="${lab}: меньше">−</button><input data-in="${k}" inputmode="numeric" value="${v}" aria-label="${lab}"><button type="button" class="step" data-act="step" data-k="${k}" data-d="1" aria-label="${lab}: больше">+</button></span></label>`;
+const weightCtl=v=>`<div class="weight"><button class="step" data-act="step" data-k="w" data-d="-2.5" aria-label="Минус 2,5 кг">−</button><input data-in="w" inputmode="decimal" value="${fmt(v).replace(/\s/g,'')}" aria-label="Вес, кг"><button class="step" data-act="step" data-k="w" data-d="2.5" aria-label="Плюс 2,5 кг">+</button></div>`;
+function grouped(list){const by=new Map;for(const e of list){if(!by.has(e.ex))by.set(e.ex,[]);by.get(e.ex).push(e)}return [...by.values()].map(g=>g.map((e,i)=>`<button class="row" data-act="edit" data-v="${e.id}"><span>${i?'':esc(exName(e.ex))}</span>${setsH(e)}</button>`).join('')).join('')}
+
+function vLog(){const last=lastDay(cur.ex,cur.date),day=db.entries.filter(e=>e.date===cur.date);
+ const standalone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+ return `${standalone?'':`<div class="note"><b>Сначала добавь на экран «Домой»</b><br>Нажми «Поделиться», затем «На экран „Домой“» и открывай с иконки. Записи в Safari и в приложении хранятся отдельно.</div>`}
+ <label class="date"><span>${dlong(cur.date)}</span><input type="date" data-in="date" value="${cur.date}" max="${today()}" aria-label="Дата тренировки"></label>
+ ${chips(cur.ex,'ex',1)}
+ ${last?`<button class="last" data-act="fill"><span class="small mute">Прошлый раз, ${dshort(last[0].date)}</span><b>${last.map(e=>fmt(e.w)+'×'+e.r+'×'+e.s).slice(-3).join(', ')}</b></button>`:''}
+ <div class="load" id="bar">${barbell(cur.w)}</div><p class="side" id="side" style="text-align:center">${sideText(cur.w)}</p>
+ ${weightCtl(cur.w)}
+ <div class="two">${stepper('r',cur.r,'Повторы')}${stepper('s',cur.s,'Подходы')}</div>
+ <button class="main" data-act="add" id="add"></button>
+ ${day.length?`<h2>${cur.date===today()?'Сегодня записано':'Записано за этот день'}</h2>${grouped(day)}`:''}`}
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},monday=s=>addD(s,-((D(s).getDay()+6)%7));
+const short=id=>{const n=exName(id).replace(/^жим\s+/i,'');return n[0].toUpperCase()+n.slice(1)};
+function cellIn(l){let p='';return l.map(e=>{const s=(e.ex!==p?`<small>${esc(short(e.ex))}</small>`:'')+setsH(e,1);p=e.ex;return s}).join('')}
+function byEx(l){const o=[...new Set(l.map(e=>e.ex))];return o.flatMap(x=>l.filter(e=>e.ex===x))}
+const range=(a,b)=>{const m=s=>D(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});return a.slice(5,7)===b.slice(5,7)?D(a).getDate()+'–'+m(b):m(a)+' – '+m(b)};
+function weeks(){const now=today(),first=monday(db.entries.reduce((m,e)=>e.date<m?e.date:m,now));let h='<div class="wd"><span>Пн</span><span>Ср</span><span>Пт</span></div>';
+ for(let w=monday(now);w>=first;w=addD(w,-7)){const day=n=>byEx(db.entries.filter(e=>e.date===addD(w,n)));
+  h+=`<section class="wk"><h3>${w===monday(now)?'Эта неделя, ':''}${range(w,addD(w,6))}</h3><div class="wg">`;
+  for(const n of[0,2,4]){const d=addD(w,n),l=day(n);h+=l.length?`<button class="cell" data-act="day" data-v="${d}">${cellIn(l)}</button>`:d>now?'<div class="cell none off"></div>':`<button class="cell none" data-act="addto" data-v="${d}" aria-label="Добавить за ${dlong(d)}">+</button>`}
+  for(const n of[1,3,5,6]){const d=addD(w,n),l=day(n);if(l.length)h+=`<button class="cell wide" data-act="day" data-v="${d}"><small>${dlong(d)}</small>${cellIn(l)}</button>`}
+  h+='</div></section>'}
+ return h+'<p class="small mute"><span class="pr">Жёлтым</span> отмечен лучший вес в упражнении.</p>'}
+function vHist(){if(!db.entries.length)return `<h1>История</h1><p>Пока пусто. Сделай первую запись или перенеси старые из Telegram.</p><button class="main" data-act="paste">Вставить записи текстом</button>`;
+ const days=[...new Set(db.entries.map(e=>e.date))].sort().reverse();let m='',h=`<h1>История</h1><div class="view"><button data-act="view" data-v="weeks" aria-pressed="${view==='weeks'}">По неделям</button><button data-act="view" data-v="list" aria-pressed="${view==='list'}">Списком</button></div>`;
+ if(view==='weeks')return h+weeks()+'<button class="sec" data-act="coach">Отправить тренеру за 4 недели</button>';
+ for(const d of days){const mm=D(d).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');if(mm!==m){m=mm;h+=`<div class="month">${mm[0].toUpperCase()+mm.slice(1)}</div>`}
+  const l=db.entries.filter(e=>e.date===d);h+=`<section class="day"><h3>${D(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric'}).replace(/^./,c=>c.toUpperCase())}<span>${fmt(l.reduce((a,e)=>a+ton(e),0))} кг за день</span></h3>${grouped(l)}</section>`}
+ return h}
+function series(ex){const by={};for(const e of db.entries)if(e.ex===ex){const v=metric==='w'?e.w:metric==='m'?e1(e):ton(e);by[e.date]=metric==='t'?(by[e.date]||0)+v:Math.max(by[e.date]||0,v)}return Object.keys(by).sort().map(d=>({d,v:Math.round(by[d]*10)/10}))}
+function chart(p){const W=354,H=210,L=44,R=12,T=14,B=26;let lo=Math.min(...p.map(a=>a.v)),hi=Math.max(...p.map(a=>a.v));const raw=(hi-lo||hi*.1||10)/3,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(a=>a*mag).find(a=>a>=raw);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo)hi+=st;
+ const t0=+D(p[0].d),t1=+D(p[p.length-1].d),X=d=>t1===t0?(L+W-R)/2:L+8+(+D(d)-t0)/(t1-t0)*(W-L-R-16),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g='';for(let v=lo;v<=hi+st/9;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ const i=pick==null||pick>=p.length?p.length-1:pick;
+ return `<p style="margin:0 0 4px"><b>${fmt(p[i].v)} кг</b> <span class="mute">${dlong(p[i].d).replace('Сегодня, ','')}</span></p><svg class="chart" id="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="График по тренировкам" font-size="12" fill="var(--mute)">${g}<line x1="${X(p[i].d)}" x2="${X(p[i].d)}" y1="${T}" y2="${H-B}" stroke="var(--steel)"/><polyline fill="none" stroke="var(--act)" stroke-width="2.5" stroke-linejoin="round" points="${p.map(a=>X(a.d)+','+Y(a.v)).join(' ')}"/>${p.map((a,j)=>`<circle cx="${X(a.d)}" cy="${Y(a.v)}" r="${j===i?6:3.5}" fill="var(--act)" stroke="var(--bg)" stroke-width="2" data-x="${X(a.d)}"/>`).join('')}<text x="${L}" y="${H-6}">${dshort(p[0].d)}</text>${p.length>1?`<text x="${W-R}" y="${H-6}" text-anchor="end">${dshort(p[p.length-1].d)}</text>`:''}</svg>`}
+function vProg(){const l=db.entries.filter(e=>e.ex===cur.ex);let h=`<h1>Прогресс</h1>${chips(cur.ex,'ex')}`;if(!l.length)return h+'<p style="margin-top:18px">По этому упражнению записей ещё нет.</p>';
+ const best=l.reduce((a,e)=>e.w>a.w||(e.w===a.w&&e.r>a.r)?e:a),mx=l.reduce((a,e)=>e1(e)>e1(a)?e:a);
+ h+=`<div class="best"><div><strong>${fmt(best.w)}</strong>лучший вес, кг<br>на ${plural(best.r,'раз','раза','раз')}, ${dshort(best.date)}</div><div><strong>${fmt(Math.round(e1(mx)))}</strong>расчётный максимум<br>по ${fmt(mx.w)}×${mx.r}, ${dshort(mx.date)}</div></div>
+ <div class="seg">${[['w','Вес'],['m','Максимум'],['t','Тоннаж']].map(([k,n])=>`<button data-act="metric" data-v="${k}" aria-pressed="${k===metric}">${n}</button>`).join('')}</div>${chart(series(cur.ex))}`;
+ const rm={};for(const e of l)if(!rm[e.r]||e.w>rm[e.r].w)rm[e.r]=e;
+ return h+`<h2>Рекорды по повторам</h2><table><tr><th>Повторы</th><th>Вес, кг</th><th>Когда</th></tr>${Object.keys(rm).map(Number).sort((a,b)=>a-b).map(r=>`<tr><td>${r}</td><td>${fmt(rm[r].w)}</td><td>${dshort(rm[r].date)}</td></tr>`).join('')}</table>`}
+function vData(){return `<h1>Данные</h1><p>${plural(db.entries.length,'запись','записи','записей')}, все только на этом телефоне. Если удалить иконку, они пропадут, поэтому иногда сохраняй копию в Файлы.</p>
+ <p class="mute small">${db.lastBackup?'Последняя копия: '+dshort(db.lastBackup):'Копию ты ещё не сохранял'}</p>
+ <button class="main" data-act="backup" ${db.entries.length?'':'disabled'}>Сохранить копию</button>
+ <button class="sec" data-act="restore">Восстановить из копии</button><input type="file" id="file" accept=".json,application/json" hidden>
+ <button class="sec" data-act="paste">Вставить записи текстом</button>
+ <h2>Упражнения</h2>${db.exercises.map(x=>`<button class="exrow" data-act="exedit" data-v="${x.id}"><span>${esc(x.name)}</span><span class="mute small">Изменить</span></button>`).join('')}
+ <button class="sec" data-act="exnew">Добавить упражнение</button>
+ <h2>Вес грифа</h2><div class="chips">${[10,15,20,25].map(b=>`<button data-act="bar" data-v="${b}" aria-pressed="${b===db.bar}">${b} кг</button>`).join('')}</div>`}
+function render(top){app.innerHTML={log:vLog,hist:vHist,prog:vProg,data:vData}[tab]();document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(tab==='log')sync();if(top)scrollTo(0,0)}
+function ok(o){return o.w>0&&o.w<=1000&&o.r>=1&&o.r<=999&&o.s>=1&&o.s<=99}
+function sync(){const a=$('#add');if(!a)return;$('#bar').innerHTML=barbell(cur.w||0);$('#side').textContent=sideText(cur.w||0);a.disabled=!ok(cur);a.textContent=ok(cur)?`Записать ${fmt(cur.w)} × ${cur.r} × ${cur.s}`:'Укажи вес, повторы и подходы'}
+function toast(t,undo){clearTimeout(tt);const el=$('#toast');el.innerHTML=`<span>${esc(t)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Отменить';b.onclick=()=>{el.hidden=true;undo()};el.append(b)}el.hidden=false;tt=setTimeout(()=>el.hidden=true,undo?6000:3000)}
+function open(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal()}
+function withUndo(msg,fn){const snap=JSON.stringify(db);fn();save();render();toast(msg,()=>{db=JSON.parse(snap);save();render()})}
+
+function parse(txt){const out=[],names=[],now=today();let date=null,name=null,skipped=0;
+ for(let line of txt.split(/\r?\n/)){line=line.trim();if(!line||/\[[^\]]*\d[^\]]*\]/.test(line))continue;
+  const d=line.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
+  if(d){let y=+d[3],s;const mk=()=>`${y}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;while((s=mk())>now&&y>2000)y--;const t=D(s);date=!isNaN(t)&&iso(t)===s?s:null;name=null;continue}
+  const m=line.match(/^(.*?)\s*(\d+(?:[.,]\d+)?)\s*[xх×*]\s*(\d+)(?:\s*[xх×*]\s*(\d+))?\s*$/i);
+  if(!m){if(/\d/.test(line))skipped++;continue}
+  if(m[1])name=m[1].replace(/[:\-–—]\s*$/,'').trim();
+  const e={date,name,w:parseFloat(m[2].replace(',','.')),r:+m[3],s:+(m[4]||1)};
+  if(!date||!name||!ok(e)){skipped++;continue}out.push(e)}
+ const sig=e=>[e.date,e.n,e.w,e.r,e.s].join('|'),have=new Set(db.entries.map(e=>sig({...e,n:norm(exName(e.ex))})));
+ const neu=out.filter(e=>!have.has(sig({...e,n:norm(e.name)})));return{neu,dup:out.length-neu.length,skipped}}
+function pasteInfo(){const r=parse($('#ptxt').value),b=$('#pgo');b.disabled=!r.neu.length;b.textContent=r.neu.length?'Добавить '+plural(r.neu.length,'запись','записи','записей'):'Добавить';
+ $('#pinfo').textContent=$('#ptxt').value.trim()?[r.neu.length?'Новых дней тренировок: '+new Set(r.neu.map(e=>e.date)).size+'.':'Новых записей не нашёл.',r.dup?'Уже есть: '+r.dup+'.':'',r.skipped?'Не разобрал строк: '+r.skipped+'.':''].join(' '):''}
+
+let ed=null;
+const sheetEdit=()=>open(`<h2>Изменить запись</h2><label class="date"><span>${dlong(ed.date)}</span><input type="date" data-in="date" value="${ed.date}" max="${today()}" aria-label="Дата"></label>${chips(ed.ex,'edex')}${weightCtl(ed.w)}<div class="two">${stepper('r',ed.r,'Повторы')}${stepper('s',ed.s,'Подходы')}</div><button class="main" data-act="edsave">Сохранить</button><button class="sec del" data-act="eddel">Удалить запись</button><button class="sec" data-act="close">Отмена</button>`);
+const target=el=>dlg.contains(el)?ed:cur;
+const A={
+ view(v){view=v;render()},
+ addto(v){dlg.close();cur.date=v;suggest();tab='log';render(true)},
+ day(v){const l=db.entries.filter(e=>e.date===v);open(`<h2>${dlong(v)}</h2>${grouped(l)}<p class="small mute" style="margin-top:8px">Всего поднято ${fmt(l.reduce((a,e)=>a+ton(e),0))} кг. Нажми на строку, чтобы изменить.</p><button class="main" data-act="addto" data-v="${v}">Добавить к этому дню</button><button class="sec" data-act="close">Закрыть</button>`)},
+ async coach(){const from=addD(monday(today()),-21),ds=[...new Set(db.entries.filter(e=>e.date>=from).map(e=>e.date))].sort();if(!ds.length)return toast('За 4 недели записей нет');
+  const text=ds.map(d=>{const l=byEx(db.entries.filter(e=>e.date===d));return D(d).toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'})+'\n'+[...new Set(l.map(e=>e.ex))].map(x=>exName(x)+': '+l.filter(e=>e.ex===x).map(e=>`${fmt(e.w)}×${e.r}×${e.s}`).join(', ')).join('\n')}).join('\n\n');
+  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Скопировано')}}catch(e){if(e.name!=='AbortError')toast('Не удалось отправить')}},
+ tab(v){tab=v;pick=null;if(v==='log'&&cur.date!==today()&&!db.entries.some(e=>e.date===cur.date)){cur.date=today();suggest()}render(true)},
+ ex(v){cur.ex=v;pick=null;preload();render()},
+ fill(){const l=lastDay(cur.ex,cur.date).slice(-1)[0];Object.assign(cur,{w:l.w,r:l.r,s:l.s});render()},
+ step(_,b){const o=target(b),k=b.dataset.k,d=+b.dataset.d;let v=(+o[k]||0)+d;v=k==='w'?Math.max(0,Math.min(1000,v)):Math.max(1,Math.min(k==='r'?999:99,v));o[k]=v;b.parentElement.querySelector('input').value=k==='w'?String(v).replace('.',','):v;if(o===cur)sync()},
+ add(){if(!ok(cur))return;const prev=db.entries.filter(e=>e.ex===cur.ex),rec=prev.length&&cur.w>Math.max(...prev.map(e=>e.w));withUndo(rec?`Новый рекорд: ${fmt(cur.w)} кг`:'Записано',()=>db.entries.push({id:uid(),date:cur.date,ex:cur.ex,w:cur.w,r:cur.r,s:cur.s}))},
+ edit(v){ed={...db.entries.find(e=>e.id===v)};sheetEdit()},
+ edex(v){ed.ex=v;sheetEdit()},
+ edsave(){if(!ok(ed))return toast('Проверь вес, повторы и подходы');dlg.close();withUndo('Сохранено',()=>{db.entries=db.entries.map(e=>e.id===ed.id?{...ed}:e)})},
+ eddel(){dlg.close();withUndo('Запись удалена',()=>{db.entries=db.entries.filter(e=>e.id!==ed.id)})},
+ close(){dlg.close()},
+ metric(v){metric=v;render()},
+ bar(v){db.bar=+v;save();render()},
+ paste(){open(`<h2>Вставить записи текстом</h2><p class="small mute">Скопируй сообщения из Telegram и вставь сюда. Дата, под ней упражнение и вес×повторы×подходы.</p><textarea id="ptxt" placeholder="Среда 09.12.2026&#10;Жим узким хватом 150x4x1&#10;160x4x2"></textarea><p id="pinfo" class="small" style="min-height:22px;margin:8px 0"></p><button class="main" id="pgo" data-act="pastego" disabled>Добавить</button><button class="sec" data-act="close">Отмена</button>`)},
+ pastego(){const {neu}=parse($('#ptxt').value);if(!neu.length)return;dlg.close();withUndo('Добавлено: '+plural(neu.length,'запись','записи','записей'),()=>{for(const e of neu){let x=db.exercises.find(a=>norm(a.name)===norm(e.name));if(!x){x={id:uid(),name:e.name};db.exercises.push(x)}db.entries.push({id:uid(),date:e.date,ex:x.id,w:e.w,r:e.r,s:e.s})}});suggest();tab='hist';render(true)},
+ async backup(){const f=new File([JSON.stringify(db,null,1)],`zhim-${today()}.json`,{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}db.lastBackup=today();save();render();toast('Копия сохранена')}catch(e){if(e.name!=='AbortError')toast('Не удалось сохранить копию. Попробуй ещё раз.')}},
+ restore(){$('#file').click()},
+ exnew(){open(`<h2>Новое упражнение</h2><input class="field" id="exn" aria-label="Название" placeholder="Например, жим стоя" maxlength="40"><div style="height:12px"></div><button class="main" data-act="exsave" data-v="">Добавить</button><button class="sec" data-act="close">Отмена</button>`)},
+ exedit(v){const n=db.entries.filter(e=>e.ex===v).length;open(`<h2>Упражнение</h2><input class="field" id="exn" aria-label="Название" value="${esc(exName(v))}" maxlength="40"><div style="height:12px"></div><button class="main" data-act="exsave" data-v="${v}">Сохранить</button>${n||db.exercises.length<2?`<p class="small mute" style="margin:12px 0 0">${n?'Удалить нельзя: в нём '+plural(n,'запись','записи','записей')+'.':'Это последнее упражнение, удалить нельзя.'}</p>`:`<button class="sec del" data-act="exdel" data-v="${v}">Удалить упражнение</button>`}<button class="sec" data-act="close">Отмена</button>`)},
+ exsave(v){const n=$('#exn').value.trim();if(!n)return toast('Напиши название');if(db.exercises.some(x=>x.id!==v&&norm(x.name)===norm(n)))return toast('Такое упражнение уже есть');dlg.close();if(v)db.exercises.find(x=>x.id===v).name=n;else{const id=uid();db.exercises.push({id,name:n});cur.ex=id}save();render()},
+ exdel(v){dlg.close();withUndo('Упражнение удалено',()=>{db.exercises=db.exercises.filter(x=>x.id!==v);if(cur.ex===v)cur.ex=db.exercises[0].id})}
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(b&&!b.disabled){A[b.dataset.act](b.dataset.v,b);return}
+ const c=ev.target.closest('#chart');if(c){const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*354;let bi=0,bd=1e9;c.querySelectorAll('circle').forEach((q,i)=>{const d=Math.abs(q.dataset.x-x);if(d<bd){bd=d;bi=i}});pick=bi;render()}
+ if(ev.target===dlg)dlg.close()});
+document.addEventListener('input',ev=>{const k=ev.target.dataset.in;if(ev.target.id==='ptxt')return pasteInfo();if(!k||k==='date')return;const o=target(ev.target);o[k]=k==='w'?parseFloat(ev.target.value.replace(',','.'))||0:parseInt(ev.target.value)||0;if(o===cur)sync()});
+document.addEventListener('focusin',ev=>{if(ev.target.dataset.in&&ev.target.dataset.in!=='date')setTimeout(()=>ev.target.select(),0)});
+document.addEventListener('change',async ev=>{const t=ev.target;
+ if(t.dataset.in==='date'&&t.value){const v=t.value>today()?today():t.value;if(dlg.contains(t)){ed.date=v;sheetEdit()}else{cur.date=v;suggest();render()}}
+ if(t.id==='file'&&t.files[0]){let o;try{o=JSON.parse(await t.files[0].text())}catch{}t.value='';if(!valid(o))return toast('Это не копия из этого приложения');withUndo('Восстановлено: '+plural(o.entries.length,'запись','записи','записей'),()=>{db={...fresh(),...o};cur.ex=db.exercises[0].id;preload()});render()}});
+let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==seen){if(cur.date===seen)cur.date=today();seen=today();if(!dlg.open)render()}});
+suggest();render();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

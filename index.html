@@ -119,7 +119,7 @@ const isPR=e=>e.w===Math.max(...db.entries.filter(a=>a.ex===e.ex).map(a=>a.w));
 const setsH=(e,p)=>`<span class="sets${p&&isPR(e)?' pr':''}">${fmt(e.w)}<i>×</i>${e.r}<i>×</i>${e.s}</span>`;
 const e1=e=>e.r===1?e.w:e.w*(1+e.r/30), ton=e=>e.w*e.r*e.s;
 
-const fresh=()=>({v:1,bar:20,lastBackup:null,entries:[],exercises:['Жим лёжа','Жим узким хватом','Жим с паузой','Жим с резиной','Жим с бруска'].map((name,i)=>({id:'e'+i,name}))});
+const fresh=()=>({v:1,name:'',seeded:false,bar:20,lastBackup:null,entries:[],exercises:['Жим лёжа','Жим узким хватом','Жим с паузой','Жим с резиной','Жим с бруска'].map((name,i)=>({id:'e'+i,name}))});
 const valid=o=>o&&Array.isArray(o.entries)&&Array.isArray(o.exercises)&&o.exercises.length&&o.exercises.every(x=>x&&x.id&&x.name)&&o.entries.every(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.w>=0&&e.r>0&&e.s>0);
 let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!valid(db))db=fresh();
@@ -170,8 +170,8 @@ function weeks(){const now=today(),first=monday(db.entries.reduce((m,e)=>e.date<
   for(const n of[1,3,5,6]){const d=addD(w,n),l=day(n);if(l.length)h+=`<button class="cell wide" data-act="day" data-v="${d}"><small>${dlong(d)}</small>${cellIn(l)}</button>`}
   h+='</div></section>'}
  return h+'<p class="small mute"><span class="pr">Жёлтым</span> отмечен лучший вес в упражнении.</p>'}
-function vHist(){if(!db.entries.length)return `<h1>История</h1><p>Пока пусто. Сделай первую запись или перенеси старые из Telegram.</p><button class="main" data-act="paste">Вставить записи текстом</button>`;
- const days=[...new Set(db.entries.map(e=>e.date))].sort().reverse();let m='',h=`<h1>История</h1><div class="view"><button data-act="view" data-v="weeks" aria-pressed="${view==='weeks'}">По неделям</button><button data-act="view" data-v="list" aria-pressed="${view==='list'}">Списком</button></div>`;
+function vHist(){if(!db.entries.length)return `<h1>История</h1><p>Пока пусто. Сделай первую запись или загрузи историю по коду.</p><button class="main" data-act="seedopen">Загрузить по коду</button><button class="sec" data-act="paste">Вставить записи текстом</button>`;
+ const days=[...new Set(db.entries.map(e=>e.date))].sort().reverse();let m='',h=`<h1${db.name?' style="margin-bottom:2px"':''}>${esc(db.name)||'История'}</h1>${db.name?`<p class="mute">${plural(days.length,'тренировка','тренировки','тренировок')} с ${D(days[days.length-1]).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</p>`:''}<div class="view"><button data-act="view" data-v="weeks" aria-pressed="${view==='weeks'}">По неделям</button><button data-act="view" data-v="list" aria-pressed="${view==='list'}">Списком</button></div>`;
  if(view==='weeks')return h+weeks()+'<button class="sec" data-act="coach">Отправить тренеру за 4 недели</button>';
  for(const d of days){const mm=D(d).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');if(mm!==m){m=mm;h+=`<div class="month">${mm[0].toUpperCase()+mm.slice(1)}</div>`}
   const l=db.entries.filter(e=>e.date===d);h+=`<section class="day"><h3>${D(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric'}).replace(/^./,c=>c.toUpperCase())}<span>${fmt(l.reduce((a,e)=>a+ton(e),0))} кг за день</span></h3>${grouped(l)}</section>`}
@@ -188,11 +188,12 @@ function vProg(){const l=db.entries.filter(e=>e.ex===cur.ex);let h=`<h1>Прог
  <div class="seg">${[['w','Вес'],['m','Максимум'],['t','Тоннаж']].map(([k,n])=>`<button data-act="metric" data-v="${k}" aria-pressed="${k===metric}">${n}</button>`).join('')}</div>${chart(series(cur.ex))}`;
  const rm={};for(const e of l)if(!rm[e.r]||e.w>rm[e.r].w)rm[e.r]=e;
  return h+`<h2>Рекорды по повторам</h2><table><tr><th>Повторы</th><th>Вес, кг</th><th>Когда</th></tr>${Object.keys(rm).map(Number).sort((a,b)=>a-b).map(r=>`<tr><td>${r}</td><td>${fmt(rm[r].w)}</td><td>${dshort(rm[r].date)}</td></tr>`).join('')}</table>`}
-function vData(){return `<h1>Данные</h1><p>${plural(db.entries.length,'запись','записи','записей')}, все только на этом телефоне. Если удалить иконку, они пропадут, поэтому иногда сохраняй копию в Файлы.</p>
+function vData(){return `<h1>Данные</h1><button class="exrow" data-act="rename" style="margin-bottom:16px"><b>${esc(db.name)||'Имя не указано'}</b><span class="mute small">Изменить</span></button><p>${plural(db.entries.length,'запись','записи','записей')}, все только на этом телефоне. Если удалить иконку, они пропадут, поэтому иногда сохраняй копию в Файлы.</p>
  <p class="mute small">${db.lastBackup?'Последняя копия: '+dshort(db.lastBackup):'Копию ты ещё не сохранял'}</p>
  <button class="main" data-act="backup" ${db.entries.length?'':'disabled'}>Сохранить копию</button>
  <button class="sec" data-act="restore">Восстановить из копии</button><input type="file" id="file" accept=".json,application/json" hidden>
  <button class="sec" data-act="paste">Вставить записи текстом</button>
+${db.seeded?'':'<button class="sec" data-act="seedopen">Загрузить историю по коду</button>'}
  <h2>Упражнения</h2>${db.exercises.map(x=>`<button class="exrow" data-act="exedit" data-v="${x.id}"><span>${esc(x.name)}</span><span class="mute small">Изменить</span></button>`).join('')}
  <button class="sec" data-act="exnew">Добавить упражнение</button>
  <h2>Вес грифа</h2><div class="chips">${[10,15,20,25].map(b=>`<button data-act="bar" data-v="${b}" aria-pressed="${b===db.bar}">${b} кг</button>`).join('')}</div>`}
@@ -208,7 +209,7 @@ function parse(txt){const out=[],names=[],now=today();let date=null,name=null,sk
   const d=line.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
   if(d){let y=+d[3],s;const mk=()=>`${y}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;while((s=mk())>now&&y>2000)y--;const t=D(s);date=!isNaN(t)&&iso(t)===s?s:null;name=null;continue}
   const m=line.match(/^(.*?)\s*(\d+(?:[.,]\d+)?)\s*[xх×*]\s*(\d+)(?:\s*[xх×*]\s*(\d+))?\s*$/i);
-  if(!m){if(/\d/.test(line))skipped++;continue}
+  if(!m){if(/\d/.test(line))skipped++;else name=line.replace(/[:\-–—]\s*$/,'').trim();continue}
   if(m[1])name=m[1].replace(/[:\-–—]\s*$/,'').trim();
   const e={date,name,w:parseFloat(m[2].replace(',','.')),r:+m[3],s:+(m[4]||1)};
   if(!date||!name||!ok(e)){skipped++;continue}out.push(e)}
@@ -217,6 +218,13 @@ function parse(txt){const out=[],names=[],now=today();let date=null,name=null,sk
 function pasteInfo(){const r=parse($('#ptxt').value),b=$('#pgo');b.disabled=!r.neu.length;b.textContent=r.neu.length?'Добавить '+plural(r.neu.length,'запись','записи','записей'):'Добавить';
  $('#pinfo').textContent=$('#ptxt').value.trim()?[r.neu.length?'Новых дней тренировок: '+new Set(r.neu.map(e=>e.date)).size+'.':'Новых записей не нашёл.',r.dup?'Уже есть: '+r.dup+'.':'',r.skipped?'Не разобрал строк: '+r.skipped+'.':''].join(' '):''}
 
+function addAll(neu){for(const e of neu){let x=db.exercises.find(a=>norm(a.name)===norm(e.name));if(!x){x={id:uid(),name:e.name};db.exercises.push(x)}db.entries.push({id:uid(),date:e.date,ex:x.id,w:e.w,r:e.r,s:e.s})}}
+async function loadSeed(code){
+ try{const s=await(await fetch('seed.json')).json(),u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(s.salt),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let p;try{p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(s.iv)},key,u(s.data))))}catch{return 'Код не подошёл. Проверь и введи ещё раз.'}
+  if(db.seeded)return '';addAll(parse(p.text).neu);db.name=db.name||p.name;db.seeded=true;save();suggest();tab='hist';render(true);return ''}catch{return 'Не удалось загрузить. Проверь интернет.'}}
 let ed=null;
 const sheetEdit=()=>open(`<h2>Изменить запись</h2><label class="date"><span>${dlong(ed.date)}</span><input type="date" data-in="date" value="${ed.date}" max="${today()}" aria-label="Дата"></label>${chips(ed.ex,'edex')}${weightCtl(ed.w)}<div class="two">${stepper('r',ed.r,'Повторы')}${stepper('s',ed.s,'Подходы')}</div><button class="main" data-act="edsave">Сохранить</button><button class="sec del" data-act="eddel">Удалить запись</button><button class="sec" data-act="close">Отмена</button>`);
 const target=el=>dlg.contains(el)?ed:cur;
@@ -225,7 +233,7 @@ const A={
  addto(v){dlg.close();cur.date=v;suggest();tab='log';render(true)},
  day(v){const l=db.entries.filter(e=>e.date===v);open(`<h2>${dlong(v)}</h2>${grouped(l)}<p class="small mute" style="margin-top:8px">Всего поднято ${fmt(l.reduce((a,e)=>a+ton(e),0))} кг. Нажми на строку, чтобы изменить.</p><button class="main" data-act="addto" data-v="${v}">Добавить к этому дню</button><button class="sec" data-act="close">Закрыть</button>`)},
  async coach(){const from=addD(monday(today()),-21),ds=[...new Set(db.entries.filter(e=>e.date>=from).map(e=>e.date))].sort();if(!ds.length)return toast('За 4 недели записей нет');
-  const text=ds.map(d=>{const l=byEx(db.entries.filter(e=>e.date===d));return D(d).toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'})+'\n'+[...new Set(l.map(e=>e.ex))].map(x=>exName(x)+': '+l.filter(e=>e.ex===x).map(e=>`${fmt(e.w)}×${e.r}×${e.s}`).join(', ')).join('\n')}).join('\n\n');
+  const text=(db.name?db.name+'\n\n':'')+ds.map(d=>{const l=byEx(db.entries.filter(e=>e.date===d));return D(d).toLocaleDateString('ru-RU',{weekday:'short',day:'2-digit',month:'2-digit'})+'\n'+[...new Set(l.map(e=>e.ex))].map(x=>exName(x)+': '+l.filter(e=>e.ex===x).map(e=>`${fmt(e.w)}×${e.r}×${e.s}`).join(', ')).join('\n')}).join('\n\n');
   try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Скопировано')}}catch(e){if(e.name!=='AbortError')toast('Не удалось отправить')}},
  tab(v){tab=v;pick=null;if(v==='log'&&cur.date!==today()&&!db.entries.some(e=>e.date===cur.date)){cur.date=today();suggest()}render(true)},
  ex(v){cur.ex=v;pick=null;preload();render()},
@@ -240,7 +248,11 @@ const A={
  metric(v){metric=v;render()},
  bar(v){db.bar=+v;save();render()},
  paste(){open(`<h2>Вставить записи текстом</h2><p class="small mute">Скопируй сообщения из Telegram и вставь сюда. Дата, под ней упражнение и вес×повторы×подходы.</p><textarea id="ptxt" placeholder="Среда 09.12.2026&#10;Жим узким хватом 150x4x1&#10;160x4x2"></textarea><p id="pinfo" class="small" style="min-height:22px;margin:8px 0"></p><button class="main" id="pgo" data-act="pastego" disabled>Добавить</button><button class="sec" data-act="close">Отмена</button>`)},
- pastego(){const {neu}=parse($('#ptxt').value);if(!neu.length)return;dlg.close();withUndo('Добавлено: '+plural(neu.length,'запись','записи','записей'),()=>{for(const e of neu){let x=db.exercises.find(a=>norm(a.name)===norm(e.name));if(!x){x={id:uid(),name:e.name};db.exercises.push(x)}db.entries.push({id:uid(),date:e.date,ex:x.id,w:e.w,r:e.r,s:e.s})}});suggest();tab='hist';render(true)},
+ pastego(){const {neu}=parse($('#ptxt').value);if(!neu.length)return;dlg.close();withUndo('Добавлено: '+plural(neu.length,'запись','записи','записей'),()=>addAll(neu));suggest();tab='hist';render(true)},
+ async seed(){const b=$('#sgo');b.disabled=true;b.textContent='Загружаю…';const e=await loadSeed($('#scode').value);if(e){b.disabled=false;b.textContent='Загрузить';$('#sinfo').textContent=e}else dlg.close()},
+ seedopen(){open(`<h2>Загрузить историю</h2><p class="small mute">Введи личный код. Нужно один раз.</p><input class="field" id="scode" aria-label="Код" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><p id="sinfo" class="small" style="min-height:22px;margin:8px 0"></p><button class="main" id="sgo" data-act="seed">Загрузить</button><button class="sec" data-act="close">Отмена</button>`)},
+ rename(){open(`<h2>Имя</h2><input class="field" id="pn" aria-label="Имя" value="${esc(db.name||'')}" maxlength="40"><div style="height:12px"></div><button class="main" data-act="namesave">Сохранить</button><button class="sec" data-act="close">Отмена</button>`)},
+ namesave(){db.name=$('#pn').value.trim();dlg.close();save();render()},
  async backup(){const f=new File([JSON.stringify(db,null,1)],`zhim-${today()}.json`,{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}db.lastBackup=today();save();render();toast('Копия сохранена')}catch(e){if(e.name!=='AbortError')toast('Не удалось сохранить копию. Попробуй ещё раз.')}},
  restore(){$('#file').click()},
  exnew(){open(`<h2>Новое упражнение</h2><input class="field" id="exn" aria-label="Название" placeholder="Например, жим стоя" maxlength="40"><div style="height:12px"></div><button class="main" data-act="exsave" data-v="">Добавить</button><button class="sec" data-act="close">Отмена</button>`)},
@@ -258,7 +270,8 @@ document.addEventListener('change',async ev=>{const t=ev.target;
  if(t.id==='file'&&t.files[0]){let o;try{o=JSON.parse(await t.files[0].text())}catch{}t.value='';if(!valid(o))return toast('Это не копия из этого приложения');withUndo('Восстановлено: '+plural(o.entries.length,'запись','записи','записей'),()=>{db={...fresh(),...o};cur.ex=db.exercises[0].id;preload()});render()}});
 let seen=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==seen){if(cur.date===seen)cur.date=today();seen=today();if(!dlg.open)render()}});
 suggest();render();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+if(!db.seeded&&location.hash.length>4)loadSeed(location.hash.slice(1)).then(e=>{if(e)toast(e)});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
